@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Marcajes Delivery Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #f36c21;
+      --primary-soft: #ffe5d2;
+      --bg: #f5f7fb;
+      --text: #232733;
+      --border-radius: 24px;
+      --shadow: 0 18px 40px rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 360px;
+      background: #fff;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 22px;
+    }
+    .logo-text {
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 2px solid var(--primary-soft);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      color: var(--primary);
+    }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #e2e6ee;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+      transition: all .2s;
+    }
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(243,108,33,0.12);
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 18px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all .2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(243,108,33,0.32);
+      margin-bottom: 18px;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-fill-soft {
+      background: var(--primary-soft);
+      color: #fff;
+      border: none;
+    }
+    .divider {
+      height: 1px;
+      background: #edf0f7;
+      margin: 16px 0;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #a0a6b5;
+      font-weight: 600;
+    }
+    .stat {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .status-box {
+      background: #f1f4fb;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #7a8191;
+      margin-bottom: 16px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.26);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, -6px);
+      pointer-events: all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-mark">D</div>
+      <div class="logo-text">DELIVERY LAB</div>
+    </div>
+
+    <div class="avatar">👤</div>
+
+    <input id="emailInput" class="input" type="email" placeholder="Tu correo@gmail.com" />
+
+    <button class="btn btn-primary" id="saveEmailBtn">Guardar correo</button>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <div>Fecha</div>
+      <div>Hora</div>
+    </div>
+    <div class="row stat">
+      <div id="currentDate"></div>
+      <div id="currentTime"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="statusBox" class="status-box">
+      Listo para marcar entrada.
+    </div>
+
+    <button class="btn btn-fill-soft" id="entradaBtn">
+      ➜ Marcar Entrada
+    </button>
+
+    <button class="btn btn-outline" id="salidaBtn">
+      ↺ Marcar Salida
+    </button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // 1) Configura aquí LA URL de tu flujo de Power Automate cuando lo tengas
+    const FLOW_URL = "PON_AQUI_TU_URL_DE_POWER_AUTOMATE";
+
+    const emailInput = document.getElementById("emailInput");
+    const saveEmailBtn = document.getElementById("saveEmailBtn");
+    const entradaBtn = document.getElementById("entradaBtn");
+    const salidaBtn = document.getElementById("salidaBtn");
+    const statusBox = document.getElementById("statusBox");
+    const toast = document.getElementById("toast");
+    const dateEl = document.getElementById("currentDate");
+    const timeEl = document.getElementById("currentTime");
+
+    let currentEmail = localStorage.getItem("dlab_email") || "";
+
+    if (currentEmail) {
+      emailInput.value = currentEmail;
+      statusBox.textContent = "Correo cargado: " + currentEmail + ". Listo para marcar.";
+    }
+
+    function showToast(msg, ok=true) {
+      toast.textContent = msg;
+      toast.style.background = ok ? "#111827" : "#B91C1C";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+      dateEl.textContent = now.toLocaleDateString("es-ES", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+      timeEl.textContent = now.toLocaleTimeString("es-ES", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    saveEmailBtn.addEventListener("click", () => {
+      const val = emailInput.value.trim().toLowerCase();
+      if (!val || !val.includes("@")) {
+        showToast("Ingresa un correo válido", false);
+        return;
+      }
+      currentEmail = val;
+      localStorage.setItem("dlab_email", val);
+      statusBox.textContent = "Correo registrado: " + currentEmail + ". Listo para marcar.";
+      showToast("Correo guardado");
+    });
+
+    async function sendMark(tipo) {
+      if (!currentEmail) {
+        showToast("Primero guarda tu correo", false);
+        return;
+      }
+
+      if (!FLOW_URL || FLOW_URL.startsWith("PON_AQUI")) {
+        showToast("Backend no configurado. Falta URL de Power Automate.", false);
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        showToast("GPS no disponible en este dispositivo", false);
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(async pos => {
+        const payload = {
+          correo: currentEmail,
+          tipo: tipo,
+          latitud: pos.coords.latitude,
+          longitud: pos.coords.longitude,
+          timestamp: new Date().toISOString()
+        };
+
+        try {
+          const res = await fetch(FLOW_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          statusBox.textContent = tipo + " registrada correctamente.";
+          showToast(tipo + " registrada");
+        } catch (e) {
+          console.error(e);
+          showToast("Error al enviar marcaje", false);
+        }
+      }, err => {
+        console.error(err);
+        showToast("No se pudo obtener ubicación", false);
+      }, { enableHighAccuracy: true, timeout: 15000 });
+    }
+
+    entradaBtn.addEventListener("click", () => sendMark("Entrada"));
+    salidaBtn.addEventListener("click", () => sendMark("Salida"));
+  </script>
+</body>
+</html>
