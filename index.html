@@ -7,179 +7,173 @@
   <style>
     :root {
       --primary: #f36c21;
-      --primary-soft: #ffe5d2;
-      --bg: #f5f7fb;
-      --text: #232733;
-      --border-radius: 24px;
-      --shadow: 0 18px 40px rgba(0,0,0,0.06);
+      --primary-light: #fff3eb;
+      --gray: #6b7280;
+      --text: #111827;
+      --bg: #f5f6fa;
+      --radius: 16px;
+      --shadow: 0 8px 20px rgba(0,0,0,0.08);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       background: var(--bg);
-      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
     }
     .card {
       width: 360px;
       background: #fff;
-      border-radius: var(--border-radius);
+      border-radius: 22px;
       box-shadow: var(--shadow);
-      padding: 28px 24px 24px;
+      padding: 28px 24px 32px;
+      text-align: center;
     }
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--primary);
-      display: flex;
       justify-content: center;
-      align-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 22px;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .logo img {
+      height: 38px;
     }
     .logo-text {
-      letter-spacing: 0.12em;
       font-weight: 700;
-      font-size: 14px;
-      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--text);
+      font-size: 14px;
     }
     .avatar {
-      width: 42px;
-      height: 42px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      margin: 0 auto 12px;
-      border: 2px solid var(--primary-soft);
+      border: 2px solid var(--primary-light);
+      background: var(--primary-light);
+      color: var(--primary);
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 24px;
-      color: var(--primary);
+      font-size: 26px;
+      margin: 0 auto 16px;
     }
     .input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid #e2e6ee;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius);
+      padding: 12px;
       font-size: 14px;
-      margin-bottom: 14px;
       outline: none;
-      transition: all .2s;
+      margin-bottom: 14px;
+      transition: 0.2s;
     }
     .input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(243,108,33,0.12);
+      box-shadow: 0 0 0 2px rgba(243,108,33,0.15);
     }
     .btn {
       width: 100%;
-      padding: 14px;
-      border-radius: 18px;
       border: none;
+      border-radius: var(--radius);
+      padding: 14px;
       font-weight: 600;
-      cursor: pointer;
       font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: all .2s;
+      cursor: pointer;
+      transition: 0.2s;
     }
     .btn-primary {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 10px 22px rgba(243,108,33,0.32);
-      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(243,108,33,0.25);
+      margin-bottom: 26px;
     }
-    .btn-primary:hover { transform: translateY(-1px); }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 2px solid var(--primary);
-    }
-    .btn-fill-soft {
-      background: var(--primary-soft);
-      color: #fff;
-      border: none;
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
     }
     .divider {
       height: 1px;
-      background: #edf0f7;
-      margin: 16px 0;
+      background: #eceff4;
+      margin: 18px 0;
     }
     .row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
-      font-size: 11px;
+      color: var(--gray);
+      font-size: 12px;
       text-transform: uppercase;
-      color: #a0a6b5;
       font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
     }
     .stat {
-      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
       font-weight: 500;
+      font-size: 14px;
       color: var(--text);
       margin-bottom: 12px;
     }
     .status-box {
-      background: #f1f4fb;
-      border-radius: 14px;
+      background: #f3f4f6;
+      border-radius: var(--radius);
       padding: 10px 12px;
-      font-size: 12px;
-      color: #7a8191;
-      margin-bottom: 16px;
-      min-height: 32px;
-      display: flex;
-      align-items: center;
+      color: #6b7280;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+    .btn-entry {
+      background: var(--primary);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .btn-entry:hover {
+      opacity: 0.9;
+    }
+    .btn-exit {
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+    }
+    .btn-exit:hover {
+      background: var(--primary-light);
     }
     .toast {
       position: fixed;
+      bottom: 26px;
       left: 50%;
-      bottom: 24px;
       transform: translateX(-50%);
       background: #111827;
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity .25s, transform .25s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.26);
+      transition: 0.3s;
     }
     .toast.show {
       opacity: 1;
-      transform: translate(-50%, -6px);
-      pointer-events: all;
+      transform: translate(-50%, -4px);
     }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="logo">
-      <div class="logo-mark">D</div>
+      <img src="https://i.imgur.com/XOE7I5F.png" alt="Logo Delivery Lab">
       <div class="logo-text">DELIVERY LAB</div>
     </div>
 
     <div class="avatar">👤</div>
 
     <input id="emailInput" class="input" type="email" placeholder="Tu correo@gmail.com" />
-
     <button class="btn btn-primary" id="saveEmailBtn">Guardar correo</button>
 
     <div class="divider"></div>
@@ -188,30 +182,22 @@
       <div>Fecha</div>
       <div>Hora</div>
     </div>
-    <div class="row stat">
+    <div class="stat">
       <div id="currentDate"></div>
       <div id="currentTime"></div>
     </div>
 
     <div class="divider"></div>
 
-    <div id="statusBox" class="status-box">
-      Listo para marcar entrada.
-    </div>
+    <div id="statusBox" class="status-box">Listo para marcar entrada.</div>
 
-    <button class="btn btn-fill-soft" id="entradaBtn">
-      ➜ Marcar Entrada
-    </button>
-
-    <button class="btn btn-outline" id="salidaBtn">
-      ↺ Marcar Salida
-    </button>
+    <button class="btn btn-entry" id="entradaBtn">➜ Marcar Entrada</button>
+    <button class="btn btn-exit" id="salidaBtn">↻ Marcar Salida</button>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    // 1) Configura aquí LA URL de tu flujo de Power Automate cuando lo tengas
     const FLOW_URL = "PON_AQUI_TU_URL_DE_POWER_AUTOMATE";
 
     const emailInput = document.getElementById("emailInput");
@@ -227,27 +213,23 @@
 
     if (currentEmail) {
       emailInput.value = currentEmail;
-      statusBox.textContent = "Correo cargado: " + currentEmail + ". Listo para marcar.";
+      statusBox.textContent = "Correo cargado: " + currentEmail + ".";
     }
 
     function showToast(msg, ok=true) {
       toast.textContent = msg;
       toast.style.background = ok ? "#111827" : "#B91C1C";
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2600);
+      setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
     function updateDateTime() {
       const now = new Date();
       dateEl.textContent = now.toLocaleDateString("es-ES", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
+        day: "2-digit", month: "long", year: "numeric"
       });
       timeEl.textContent = now.toLocaleTimeString("es-ES", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
       });
     }
     setInterval(updateDateTime, 1000);
@@ -255,59 +237,38 @@
 
     saveEmailBtn.addEventListener("click", () => {
       const val = emailInput.value.trim().toLowerCase();
-      if (!val || !val.includes("@")) {
-        showToast("Ingresa un correo válido", false);
-        return;
-      }
-      currentEmail = val;
+      if (!val.includes("@")) return showToast("Correo inválido", false);
       localStorage.setItem("dlab_email", val);
-      statusBox.textContent = "Correo registrado: " + currentEmail + ". Listo para marcar.";
-      showToast("Correo guardado");
+      currentEmail = val;
+      statusBox.textContent = "Correo guardado: " + currentEmail;
+      showToast("Correo registrado");
     });
 
     async function sendMark(tipo) {
-      if (!currentEmail) {
-        showToast("Primero guarda tu correo", false);
-        return;
-      }
-
-      if (!FLOW_URL || FLOW_URL.startsWith("PON_AQUI")) {
-        showToast("Backend no configurado. Falta URL de Power Automate.", false);
-        return;
-      }
-
-      if (!navigator.geolocation) {
-        showToast("GPS no disponible en este dispositivo", false);
-        return;
-      }
+      if (!currentEmail) return showToast("Primero guarda tu correo", false);
+      if (!navigator.geolocation) return showToast("GPS no disponible", false);
 
       navigator.geolocation.getCurrentPosition(async pos => {
         const payload = {
           correo: currentEmail,
-          tipo: tipo,
+          tipo,
           latitud: pos.coords.latitude,
           longitud: pos.coords.longitude,
           timestamp: new Date().toISOString()
         };
-
         try {
           const res = await fetch(FLOW_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (!res.ok) throw new Error();
           statusBox.textContent = tipo + " registrada correctamente.";
-          showToast(tipo + " registrada");
-        } catch (e) {
-          console.error(e);
-          showToast("Error al enviar marcaje", false);
+          showToast("Marcaje guardado");
+        } catch {
+          showToast("Error al enviar datos", false);
         }
-      }, err => {
-        console.error(err);
-        showToast("No se pudo obtener ubicación", false);
-      }, { enableHighAccuracy: true, timeout: 15000 });
+      }, () => showToast("Ubicación no disponible", false));
     }
 
     entradaBtn.addEventListener("click", () => sendMark("Entrada"));
